@@ -12,7 +12,14 @@ RAIL-RGBT is a train-mounted visible–thermal dataset for long-range railway ob
 
 ## Download
 
-Download links and data-use terms will be posted here with the public release. The [official frame lists](#official-splits) are available in this repository.
+Download `RAIL-RGBT.zip` from either of the following sources.
+
+| Download source | Link | Extraction code |
+| --- | --- | --- |
+| BaiduYun | [Download](https://pan.baidu.com/s/15rlSjqCm3wV3GmzaRgl8hg?pwd=ztwu) | `ztwu` |
+| Google Drive | [Download](https://drive.google.com/file/d/1UYkFYvRTeURbTALbwajEiNKoFINWLCmm/view?usp=sharing) | |
+
+Extract the ZIP archive to obtain the dataset directory. The [official frame lists](#official-splits) are also available in this repository.
 
 ## Dataset
 
@@ -104,13 +111,3 @@ Each acquisition clip belongs to one split. All three splits cover the ten scene
 | Total |  | 9,376 | 125 | 102,708 |
 
 ## Citation
-
-If you use RAIL-RGBT in your research, please cite the accompanying manuscript.
-
-```bibtex
-@unpublished{zheng-rail-rgbt,
-  author = {Zheng, Ruiming and Sun, Hao and Sun, Yunxu},
-  title  = {{RAIL-RGBT}: A Dataset and Benchmark for Railway {RGB-T} Detection Under Coarse Alignment},
-  note   = {Manuscript}
-}
-```
