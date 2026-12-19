@@ -4,7 +4,7 @@
 
 RAIL-RGBT is a train-mounted visible–thermal dataset for long-range railway object detection. Coarse registration preserves differences in object position and visibility across the two modalities. Each paired instance has a bounding box for each modality, a shared instance ID, and a track-intrusion label. These annotations support the study of how fusion methods use complementary observations when objects differ in position or visibility across views.
 
-[Download](#download) · [Data format](#data-format) · [Official splits](#official-splits) · [Citation](#citation)
+[Download](#download) · [Data format](#data-format) · [Official splits](#official-splits) · [License](#license) · [Citation](#citation)
 
 ![Thermal and visible image pairs showing depth-dependent box offsets and differences in object visibility](assets/cross-modal-differences.png)
 
@@ -109,5 +109,9 @@ Each acquisition clip belongs to one split. All three splits cover the ten scene
 | Validation | [val.txt](splits/val.txt) | 1,865 | 30 | 20,098 |
 | Test | [test.txt](splits/test.txt) | 1,883 | 27 | 20,760 |
 | Total |  | 9,376 | 125 | 102,708 |
+
+## License
+
+The RAIL-RGBT dataset, including the paired images, annotations, split lists, and registration and crop metadata, is licensed under the [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/) license. You may use, share, and adapt the dataset for non-commercial purposes with appropriate attribution, a link to the license, and an indication of any modifications. See the [full license text](LICENSE).
 
 ## Citation
