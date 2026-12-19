@@ -25,7 +25,31 @@ Download links and data-use terms will be posted here with the public release. T
 | Annotations | 102,708 bounding boxes per modality with paired instance IDs and binary track-intrusion labels |
 | Conditions | Daytime, nighttime, tunnels, and shadowed areas |
 
-The 20 categories, in COCO category-ID order (1–20), are `person`, `foam_box`, `foam_paper`, `carton`, `tire`, `bucket`, `gasoline_drum`, `safety_helmet`, `bag`, `sleeper`, `electric_bicycle`, `tricycle`, `car`, `locomotive`, `dog`, `stone`, `bicycle`, `plastic_crate`, `traffic_cone`, and `carriage`.
+### Object categories
+
+| COCO category ID | Category | Boxes per modality |
+| ---: | --- | ---: |
+| 1 | `person` | 35,504 |
+| 2 | `foam_box` | 5,664 |
+| 3 | `foam_paper` | 20,650 |
+| 4 | `carton` | 8,657 |
+| 5 | `tire` | 3,471 |
+| 6 | `bucket` | 2,393 |
+| 7 | `gasoline_drum` | 5,615 |
+| 8 | `safety_helmet` | 2,569 |
+| 9 | `bag` | 2,039 |
+| 10 | `sleeper` | 5,668 |
+| 11 | `electric_bicycle` | 92 |
+| 12 | `tricycle` | 324 |
+| 13 | `car` | 1,818 |
+| 14 | `locomotive` | 3,663 |
+| 15 | `dog` | 720 |
+| 16 | `stone` | 194 |
+| 17 | `bicycle` | 140 |
+| 18 | `plastic_crate` | 413 |
+| 19 | `traffic_cone` | 718 |
+| 20 | `carriage` | 2,396 |
+| | **Total** | **102,708** |
 
 ![Visible and thermal examples from all ten acquisition scenes](assets/scene-examples.png)
 
