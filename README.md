@@ -1,0 +1,92 @@
+# RAIL-RGBT
+
+**A Dataset for Railway RGB-T Detection Under Coarse Alignment**
+
+RAIL-RGBT is a train-mounted visible–thermal dataset for long-range railway object detection. Coarse registration preserves differences in object position and visibility across the two modalities. Each paired instance has a bounding box for each modality, a shared instance ID, and a track-intrusion label. These annotations support the study of how fusion methods use complementary observations when objects differ in position or visibility across views.
+
+[Download](#download) · [Data format](#data-format) · [Official splits](#official-splits) · [Citation](#citation)
+
+![Thermal and visible image pairs showing depth-dependent box offsets and differences in object visibility](assets/cross-modal-differences.png)
+
+*In the top pair, the distant pedestrian has a larger cross-modal offset than pedestrians near the registration reference plane. In the bottom pair, object visibility varies between thermal and visible imaging inside a tunnel at night.*
+
+## Download
+
+Download links and data-use terms will be posted here with the public release. The [official frame lists](#official-splits) are available in this repository.
+
+## Dataset
+
+| Property | Value |
+| --- | --- |
+| Paired images | 9,376 visible–thermal pairs at 640 × 512 pixels |
+| Acquisition | 125 clips across 10 railway scenes |
+| Camera-to-object placement distance | 250–500 m |
+| Object categories | 20, including people, railway and road vehicles, and trackside objects |
+| Annotations | 102,708 bounding boxes per modality with paired instance IDs and binary track-intrusion labels |
+| Conditions | Daytime, nighttime, tunnels, and shadowed areas |
+
+The 20 categories, in COCO category-ID order (1–20), are `person`, `foam_box`, `foam_paper`, `carton`, `tire`, `bucket`, `gasoline_drum`, `safety_helmet`, `bag`, `sleeper`, `electric_bicycle`, `tricycle`, `car`, `locomotive`, `dog`, `stone`, `bicycle`, `plastic_crate`, `traffic_cone`, and `carriage`.
+
+![Visible and thermal examples from all ten acquisition scenes](assets/scene-examples.png)
+
+*Paired views from the ten acquisition scenes, which include straight tracks, curves, crossings, and areas inside and outside tunnels.*
+
+## Data format
+
+Use the following layout for the dataset directory after extraction.
+
+```text
+RAIL-RGBT/
+├── Images/
+│   ├── Visible/                  # Visible PNGs
+│   └── Infrared/                 # Thermal PNGs
+├── Annotations/
+│   ├── Visible/                  # Per-image XML for visible images
+│   ├── Infrared/                 # Per-image XML for thermal images
+│   ├── coco_visible.json
+│   └── coco_infrared.json
+├── Splits/                       # Official train, validation, and test frame lists
+├── crop/                         # Crop windows in the visible reference image
+└── tform/                        # Affine transforms from thermal to visible coordinates
+```
+
+- **Image pairs.** The eight-digit filename stem encodes the scene, clip, and frame-pair indices. For example, `01010001` identifies scene 01, clip 01, frame pair 0001. Open `Images/Visible/01010001.png` and `Images/Infrared/01010001.png` to load the two views.
+- **Paired boxes.** Join the two full COCO files on `annotations[].id` to match the same instance across views. Each modality supplies its own `bbox` in COCO `[x, y, width, height]` format. Per-image XML files follow the Pascal VOC convention.
+- **Track intrusion.** Read `intrusion_state` from the full COCO files or the XML files. A value of `1` indicates intrusion and `0` indicates non-intrusion. The paired boxes share a single label based on review of both views.
+- **Registration.** The released pairs are already coarsely registered and cropped. The workbooks in `tform/` record the affine transforms, and those in `crop/` record the corresponding crop windows.
+
+<details>
+<summary>See paired boxes and track-intrusion labels</summary>
+
+![Visible and thermal annotations with shared numeric instance IDs](assets/paired-annotations.png)
+
+*The same object ID links the visible and thermal boxes.*
+
+![An annotated railway scene showing the track region and objects with intrusion and non-intrusion labels](assets/track-intrusion.png)
+
+*The blue overlay marks the track region. Red boxes indicate intrusion, and green boxes indicate non-intrusion.*
+
+</details>
+
+## Official splits
+
+Each acquisition clip belongs to one split. All three splits cover the ten scenes and all 20 categories. Each list contains one frame-pair ID per line and applies to both modalities. Use these frame lists with the full COCO files or per-image XML files for the 20-category dataset.
+
+| Split | Frame list | Image pairs | Clips | Boxes per modality |
+| --- | --- | ---: | ---: | ---: |
+| Train | [train.txt](splits/train.txt) | 5,628 | 68 | 61,850 |
+| Validation | [val.txt](splits/val.txt) | 1,865 | 30 | 20,098 |
+| Test | [test.txt](splits/test.txt) | 1,883 | 27 | 20,760 |
+| Total |  | 9,376 | 125 | 102,708 |
+
+## Citation
+
+If you use RAIL-RGBT in your research, please cite the accompanying manuscript.
+
+```bibtex
+@unpublished{zheng-rail-rgbt,
+  author = {Zheng, Ruiming and Sun, Hao and Sun, Yunxu},
+  title  = {{RAIL-RGBT}: A Dataset and Benchmark for Railway {RGB-T} Detection Under Coarse Alignment},
+  note   = {Manuscript}
+}
+```
